@@ -337,7 +337,7 @@ def main():
     print("loss, or other consequences arising from use or misuse of this")
     print("software.")
     print("See the LICENSE file for the complete license terms.")
-    print("=" * 72 + "\\n")
+    print("=" * 72 + "\n")
 
     # Connect menu choices to their corresponding functions
     actions = {
