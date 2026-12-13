@@ -317,6 +317,28 @@ def show_menu():
 # Main program loop
 def main():
 
+    # Display the authorized-use notice before presenting the toolkit menu
+    print("\n" + "=" * 72)
+    print("PYTHONPROBE - AUTHORIZED USE ONLY".center(72))
+    print("=" * 72)
+    print("Use PythonProbe only on systems you own or have explicit")
+    print("authorization from the system owner to assess.")
+    print()
+    print("You are responsible for confirming authorization, defining")
+    print("the approved scope, and complying with applicable laws,")
+    print("contracts, and acceptable-use policies.")
+    print()
+    print("Scanning may generate network traffic, trigger security alerts,")
+    print("affect service availability, or cause unintended disruption.")
+    print("Use appropriate care and do not exceed the approved scope.")
+    print()
+    print("DISCLAIMER: PythonProbe is provided \"AS IS\", without warranties")
+    print("of any kind. To the fullest extent permitted by applicable law,")
+    print("the authors and contributors disclaim liability for claims,")
+    print("damages, or other liability arising from the use of this software.")
+    print("See the LICENSE file for the complete terms.")
+    print("=" * 72 + "\n")
+
     # Connect menu choices to their corresponding functions
     actions = {
         "1": run_subdomain_enum,
