@@ -1,5 +1,6 @@
-import requests
 import socket
+
+import requests
 
 
 # Load entries from a wordlist file
@@ -8,7 +9,6 @@ def load_wordlist(filepath):
     try:
         # Open the file using UTF-8 encoding
         with open(filepath, "r", encoding="utf-8") as file:
-
             # Remove whitespace and ignore empty lines
             words = [line.strip() for line in file if line.strip()]
 
@@ -37,9 +37,7 @@ def enumerate_subdomains(domain, wordlist):
 
     # Reuse one session for all HTTP requests
     with requests.Session() as session:
-
         for sub in wordlist:
-
             # Ignore empty entries
             sub = sub.strip()
 
@@ -86,9 +84,7 @@ def enumerate_directories(target_url, wordlist, extension=".html"):
 
     # Reuse one session for all HTTP requests
     with requests.Session() as session:
-
         for entry in wordlist:
-
             # Remove whitespace and surrounding slashes
             entry = entry.strip().strip("/")
 
@@ -102,7 +98,6 @@ def enumerate_directories(target_url, wordlist, extension=".html"):
             try:
                 # Request the current directory or file
                 with session.get(url, timeout=3) as response:
-
                     # Report responses other than 404
                     if response.status_code != 404:
                         print(f"[+] {response.status_code} - {url}")
@@ -151,7 +146,6 @@ def probe_port(ip, port, timeout=0.5):
     try:
         # Create a TCP socket and close it automatically afterward
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
-
             # Set the connection timeout
             sock.settimeout(timeout)
 
@@ -173,9 +167,7 @@ def scan_ports(ip, port_range, timeout=0.5):
 
     # Check each port in the supplied range
     for port in port_range:
-
         if probe_port(ip, port, timeout):
-
             # Display and store open ports
             print(f"[+] Port {port} is open")
             open_ports.append(port)
@@ -208,17 +200,13 @@ def run_subdomain_enum():
 def run_directory_enum():
 
     # Get the target URL
-    target_url = input(
-        "Enter target URL (e.g., http://10.10.10.5): "
-    ).strip()
+    target_url = input("Enter target URL (e.g., http://10.10.10.5): ").strip()
 
     # Get the wordlist location
     wordlist_path = input("Enter wordlist path: ").strip()
 
     # Use .html as the default extension
-    extension = input(
-        "Enter file extension (default: .html): "
-    ).strip() or ".html"
+    extension = input("Enter file extension (default: .html): ").strip() or ".html"
 
     # Load the wordlist
     wordlist = load_wordlist(wordlist_path)
@@ -241,9 +229,7 @@ def run_port_scan():
     target = input("Enter target IP or hostname: ").strip()
 
     # Get the maximum port number
-    max_port_str = input(
-        "Enter max port to scan (default: 1024): "
-    ).strip() or "1024"
+    max_port_str = input("Enter max port to scan (default: 1024): ").strip() or "1024"
 
     try:
         # Convert the input to an integer
@@ -281,17 +267,15 @@ def run_port_scan():
         445: "SMB",
         3306: "MySQL",
         3389: "RDP",
-        8080: "HTTP Proxy"
+        8080: "HTTP Proxy",
     }
 
     if open_ports:
-
         # Display the scan results in a table
         print(f"\n{'Port':<10}{'Likely Service':<20}")
         print("-" * 30)
 
         for port in sorted(open_ports):
-
             # Look up the likely service or use Unknown
             service = common_services.get(port, "Unknown")
 
@@ -331,25 +315,20 @@ def main():
     print("affect service availability, or cause unintended disruption.")
     print()
     print("DISCLAIMER")
-    print("PYTHONPROBE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND.")
+    print('PYTHONPROBE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.')
     print("IN NO EVENT SHALL THE AUTHORS, COPYRIGHT HOLDERS, OR")
     print("CONTRIBUTORS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER")
     print("LIABILITY, WHETHER IN CONTRACT, TORT, OR OTHERWISE, ARISING")
     print("FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE USE")
     print("OR OTHER DEALINGS IN THE SOFTWARE, TO THE FULLEST EXTENT")
-    print("PERMITTED BY APPLICABLE LAW.")
+    print("PERMITTED BY APPLICABLE LAW.\n4")
     print("See the LICENSE file for the complete license terms.")
     print("=" * 72 + "\n")
 
     # Connect menu choices to their corresponding functions
-    actions = {
-        "1": run_subdomain_enum,
-        "2": run_directory_enum,
-        "3": run_port_scan
-    }
+    actions = {"1": run_subdomain_enum, "2": run_directory_enum, "3": run_port_scan}
 
     while True:
-
         # Display the menu before each selection
         show_menu()
 
