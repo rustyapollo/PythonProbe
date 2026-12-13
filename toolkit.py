@@ -331,13 +331,15 @@ def main():
     print("affect service availability, or cause unintended disruption.")
     print()
     print("DISCLAIMER")
-    print("PythonProbe is provided \"AS IS\", without warranty of any kind.")
-    print("To the fullest extent permitted by applicable law, the developers")
-    print("and contributors disclaim liability for damage, disruption, data")
-    print("loss, or other consequences arising from use or misuse of this")
-    print("software.")
+    print("PYTHONPROBE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND.")
+    print("IN NO EVENT SHALL THE AUTHORS, COPYRIGHT HOLDERS, OR")
+    print("CONTRIBUTORS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER")
+    print("LIABILITY, WHETHER IN CONTRACT, TORT, OR OTHERWISE, ARISING")
+    print("FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE USE")
+    print("OR OTHER DEALINGS IN THE SOFTWARE, TO THE FULLEST EXTENT")
+    print("PERMITTED BY APPLICABLE LAW.")
     print("See the LICENSE file for the complete license terms.")
-    print("=" * 72 + "\n")
+    print("=" * 72 + "\\n")
 
     # Connect menu choices to their corresponding functions
     actions = {
