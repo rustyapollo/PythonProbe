@@ -339,7 +339,7 @@ def main():
     print("OR OTHER DEALINGS IN THE SOFTWARE, TO THE FULLEST EXTENT")
     print("PERMITTED BY APPLICABLE LAW.")
     print("See the LICENSE file for the complete license terms.")
-    print("=" * 72 + "\\n")
+    print("=" * 72 + "\n")
 
     # Connect menu choices to their corresponding functions
     actions = {
