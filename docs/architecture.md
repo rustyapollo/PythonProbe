@@ -39,8 +39,7 @@ PythonProbe/
 ├── docs/
 │   ├── architecture.md
 │   ├── installation.md
-│   ├── usage.md
-│   └── roadmap.md
+│   └── usage.md
 │
 ├── src/
 │   └── pythonprobe/
@@ -106,7 +105,7 @@ PythonProbe/
 | `services/` | Provide reusable HTTP, DNS, TCP, and wordlist functionality. |
 | `reporting/` | Format and export results. |
 | `tests/` | Verify individual components and complete workflows. |
-| `docs/` | Explain setup, usage, architecture, and project plans. |
+| `docs/` | Explain setup, usage, and architecture. |
 
 ## Where the current functions belong
 
