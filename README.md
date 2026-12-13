@@ -28,7 +28,7 @@ More capabilities are planned as development progresses.
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/PythonProbe.git
+git clone https://github.com/rustyapollo/PythonProbe.git
 cd PythonProbe
 ```
 
@@ -51,7 +51,7 @@ Run PythonProbe:
 python3 toolkit.py
 ```
 
-On Windows, use `venv\Scripts\activate` and `python toolkit.py`.
+On Windows, use `venv\\Scripts\\activate` and `python toolkit.py`.
 
 ## Usage
 
@@ -72,12 +72,9 @@ Select an option and follow the prompts to configure the scan.
 
 ## Documentation
 
-Detailed project documentation will be maintained separately:
-
-- **Architecture** – Project structure and design decisions.
-- **Usage** – Feature documentation and examples.
-- **Roadmap** – Planned features and development priorities.
-- **Installation** – Setup instructions and troubleshooting.
+- [Architecture](docs/architecture.md) – Project structure and design decisions.
+- [Installation](docs/installation.md) – Setup instructions and troubleshooting.
+- [Usage](docs/usage.md) – Feature documentation and examples.
 
 ## Authorized Use
 
